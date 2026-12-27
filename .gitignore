@@ -1,0 +1,37 @@
+# Rust build artifacts
+/rust/target/
+/target/
+
+# Godot generated files
+/godot/.godot/
+/godot/export_credentials.cfg
+*.translation
+
+# Blender backup files
+*.blend1
+*.blend2
+
+# Game builds
+/build/
+/dist/
+/exports/
+
+# Temporary files and logs
+*.log
+*.tmp
+*.swp
+
+# IDEs
+.idea/
+
+# Operating systems
+.DS_Store
+Thumbs.db
+
+# Local environment configuration
+.env
+.env.local
+
+# Crash dumps
+core
+core.*
