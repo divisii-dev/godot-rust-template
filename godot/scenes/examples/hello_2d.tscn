@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[node name="Game" type="GameRoot" node_paths=PackedStringArray("greeting")]
+greeting = NodePath("Greeting")
+
+[node name="Anchor" type="Control" parent="."]
+anchor_left = 0.5
+anchor_top = 0.42
+anchor_right = 0.5
+anchor_bottom = 0.42
+
+[node name="Star" type="Polygon2D" parent="Anchor"]
+color = Color(1, 0.56, 0.29, 1)
+polygon = PackedVector2Array(0, -124, 36, -36, 124, 0, 36, 36, 0, 124, -36, 36, -124, 0, -36, -36)
+antialiased = true
+
+[node name="Greeting" type="Label" parent="."]
+anchor_top = 0.71
+anchor_right = 1.0
+anchor_bottom = 0.71
+grow_vertical = 2
+theme_override_font_sizes/font_size = 44
+horizontal_alignment = 1

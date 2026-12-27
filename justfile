@@ -1,11 +1,12 @@
 set shell := ["bash", "-eu", "-o", "pipefail", "-c"]
+export GODOT := env("GODOT", "godot")
 
 default:
     just --list
 
-# Initialize the project
+# Set up Git LFS when available and import the project
 setup:
-    git lfs install --local
+    if [[ -e .git ]] && command -v git-lfs >/dev/null; then git lfs install --local; fi
     just import
 
 # Prepare the Godot extension cache
@@ -19,15 +20,15 @@ build:
 
 # Import Godot resources
 import: build prepare
-    godot --headless --path godot --import
+    "$GODOT" --headless --path godot --import
 
 # Open the Godot editor
 editor: build prepare
-    godot --editor --path godot
+    "$GODOT" --editor --path godot
 
 # Launch the game or a specific scene
 run scene="": build prepare
-    godot --path godot {{ if scene == "" { "" } else { quote(scene) } }}
+    "$GODOT" --path godot {{ if scene == "" { "" } else { quote(scene) } }}
 
 # Automatically recompile on changes
 watch:
@@ -49,7 +50,7 @@ test:
 # Validate game initialization
 smoke: import
     mkdir -p build
-    godot --headless --path godot --quit-after 60 2>&1 | tee build/smoke.log
+    "$GODOT" --headless --path godot --quit-after 60 2>&1 | tee build/smoke.log
     grep -Fq "Game initialized successfully!" build/smoke.log
     ! grep -E '^(SCRIPT )?ERROR:' build/smoke.log
 
@@ -68,20 +69,24 @@ lfs-pull:
 clean:
     cargo clean --manifest-path rust/Cargo.toml
 
-# Check versions of required cli tools
+# Check required tools and report optional ones
 doctor:
-    godot --version
+    @echo "Required tools (Bash $BASH_VERSION)"
+    "$GODOT" --version
     rustc --version
     cargo --version
+    cargo fmt --version
+    cargo clippy --version
     git --version
-    git lfs version
     just --version
-    watchexec --version
+    @echo "Optional tools"
+    @if command -v git-lfs >/dev/null; then git lfs version; else echo "Git LFS is not installed"; fi
+    @if command -v watchexec >/dev/null; then watchexec --version; else echo "Watchexec is not installed"; fi
 
 # Capture game logs
 run-log: build prepare
     mkdir -p build
-    godot --path godot 2>&1 | tee build/game.log
+    "$GODOT" --path godot 2>&1 | tee build/game.log
 
 # Generate local Rust documentation
 docs:

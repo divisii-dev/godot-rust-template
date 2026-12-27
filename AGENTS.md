@@ -2,15 +2,15 @@
 
 ## Project
 
-This is a Rust-first 3D game prototype using Godot 4 and godot-rust (GDExtension). The priority is rapid iteration, playable features, and code that the developer can understand and maintain. Prefer Rust for gameplay, with Godot as the engine, scene editor, and visual debugging environment.
+This project uses Godot 4 and godot-rust (GDExtension) for 2D or 3D games. Prefer Rust for gameplay and Godot for scene composition, engine systems, and visual debugging. Keep iteration fast and the code easy to understand and maintain.
 
 ## Repository
 
 - `rust/`: Cargo crate, Rust source, and gameplay systems.
 - `godot/`: Godot project, text scenes and resources, input bindings, and assets.
-- `docs/`: Optional, lightweight design and technical notes.
+- `docs/development.md`: Setup, development workflow, and troubleshooting.
 - `justfile`: Canonical developer commands. Run them from the repository root.
-- `README.md`: Setup and developer workflow.
+- `README.md`: Project overview and quick start.
 
 Inspect the actual project and relevant existing code before making changes. Do not assume planned modules or prototype scenes already exist.
 
@@ -20,6 +20,7 @@ Use the commands defined in the root command runner:
 
 | Command | Purpose |
 | --- | --- |
+| `just setup` | Initialize available Git LFS hooks and import the project. |
 | `just build` | Compile the Rust extension. |
 | `just import` | Build and import Godot resources. |
 | `just fmt` | Format Rust. |
@@ -28,11 +29,12 @@ Use the commands defined in the root command runner:
 | `just smoke` | Verify headless game initialization. |
 | `just verify` | Run all development checks. |
 | `just run` | Launch the game for interactive testing. |
-| `just doctor` | Check versions of required cli tools. |
+| `just doctor` | Check required tools and report optional Git LFS and Watchexec. |
 | `just run-log` | Run game and capture game logs to `build/game.log`. |
 | `just docs` | Use cargo doc to generate local rust documentation. |
 
 - Run targeted checks during development and `just verify` before declaring substantial code changes complete, where the required tools are available.
+- Keep recipes compatible with Bash on Linux, Windows (Git Bash), and macOS. Respect the `GODOT` executable override.
 - Preserve the startup marker used by the smoke test, or update the test and marker together.
 - The headless smoke test is not a substitute for gameplay, rendering, or input testing. Report which commands actually ran, their outcomes, and any manual verification still needed.
 - If Godot or required dependencies are unavailable, perform the checks that are possible and report the limitation. Never invent a passing result.
